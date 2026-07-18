@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortfolioOS — Interactive Portfolio</title>
+  <meta name="description" content="An immersive macOS-style desktop portfolio. Explore projects, experience, and publications in a fully interactive OS environment." />
+  <meta name="theme-color" content="#1a1a2e" />
+  <meta property="og:title" content="PortfolioOS — Interactive Portfolio" />
+  <meta property="og:description" content="An immersive macOS-style desktop portfolio. Explore projects, experience, and publications in a fully interactive OS environment." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- BOOT SCREEN -->
+  <div id="boot-screen">
+    <div class="boot-content">
+      <div class="boot-logo" id="boot-logo">...</div>
+      <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- DESKTOP (initially hidden via CSS, shown by JS after boot) -->
+  <div id="desktop" class="hidden">
+
+    <!-- Animated wallpaper (CSS gradient blobs) -->
+    <div id="wallpaper"></div>
+
+    <!-- STATUS BAR (top, like macOS) -->
+    <div id="status-bar">
+      <div class="status-left">
+        <span class="status-apple" id="status-logo">...</span>
+        <span class="status-menu-item" id="menu-about-os">About</span>
+      </div>
+      <div class="status-center">
+        <span id="active-window-title"></span>
+      </div>
+      <div class="status-right">
+        <span class="status-item" id="status-wifi" title="Connected">📶</span>
+        <span class="status-item" id="status-battery">🔋</span>
+        <span class="status-item" id="status-clock">00:00</span>
+      </div>
+    </div>
+
+    <!-- DESKTOP ICONS (populated by JS from resume-data.js) -->
+    <div id="desktop-icons"></div>
+
+    <!-- WINDOWS CONTAINER (dynamically populated by JS) -->
+    <div id="windows-container"></div>
+
+    <!-- DOCK (bottom, macOS style) -->
+    <div id="dock">
+      <div class="dock-container">
+        <div class="dock-item" data-app="about">
+          <div class="dock-icon">👤</div>
+          <div class="dock-label">About</div>
+          <div class="dock-indicator"></div>
+        </div>
+        <div class="dock-item" data-app="experience">
+          <div class="dock-icon">💼</div>
+          <div class="dock-label">Experience</div>
+          <div class="dock-indicator"></div>
+        </div>
+        <div class="dock-item" data-app="skills">
+          <div class="dock-icon">⚡</div>
+          <div class="dock-label">Skills</div>
+          <div class="dock-indicator"></div>
+        </div>
+        <div class="dock-item" data-app="projects">
+          <div class="dock-icon">📁</div>
+          <div class="dock-label">Projects</div>
+          <div class="dock-indicator"></div>
+        </div>
+
+
+        <div class="dock-item" data-app="achievements">
+          <div class="dock-icon">🏆</div>
+          <div class="dock-label">Achievements</div>
+          <div class="dock-indicator"></div>
+        </div>
+        <div class="dock-item" data-app="contact">
+          <div class="dock-icon">✉️</div>
+          <div class="dock-label">Contact</div>
+          <div class="dock-indicator"></div>
+        </div>
+        <div class="dock-divider"></div>
+        <div class="dock-item" data-app="dino">
+          <div class="dock-icon">🦖</div>
+          <div class="dock-label">Dino Run</div>
+          <div class="dock-indicator"></div>
+        </div>
+        <div class="dock-item" data-app="terminal">
+          <div class="dock-icon terminal-icon">&gt;_</div>
+          <div class="dock-label">Terminal</div>
+          <div class="dock-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTEXT MENU (right-click, hidden by default) -->
+    <div id="context-menu" class="hidden">
+      <div class="context-item" data-action="about-os">ℹ️ About PortfolioOS</div>
+      <div class="context-item" data-action="wallpaper">🎨 Change Wallpaper</div>
+      <div class="context-item" data-action="walkthrough">🧭 Guided Tour</div>
+      <div class="context-divider"></div>
+      <div class="context-item" data-action="terminal">💻 Open Terminal</div>
+      <div class="context-divider"></div>
+      <div class="context-item" data-action="github">🐙 Visit GitHub</div>
+      <div class="context-item" data-action="linkedin">💼 Visit LinkedIn</div>
+    </div>
+
+    <!-- NOTIFICATION (slides in from top-right) -->
+    <div id="notification" class="hidden">
+      <div class="notif-icon">👋</div>
+      <div class="notif-content">
+        <div class="notif-title" id="notif-title">Welcome to PortfolioOS</div>
+        <div class="notif-body">Click dock icons to explore. Try right-clicking the desktop!</div>
+      </div>
+      <button class="notif-close" id="notif-close">✕</button>
+    </div>
+
+  </div><!-- /desktop -->
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
